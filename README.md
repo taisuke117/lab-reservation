@@ -1,5 +1,5 @@
 # lab-reservation
-# 🔬 NDUP機器 予約システム <!--VERSION-->v2.261120<!--/VERSION-->
+# 🔬 NDUP機器 予約システム <!--VERSION-->v2.261123<!--/VERSION-->
 病理学講座の機器予約管理システムです。カレンダーをクリックするだけで予約・修正・削除ができます。
 ---
 ## 🌐 アクセスURL
@@ -67,6 +67,7 @@ lab-reservation/
 ├── app_version.py                   ← バージョン情報（唯一の定義場所）
 ├── requirements.txt                 ← 依存ライブラリ
 ├── README.md                        ← このファイル
+├── notices.md                       ← トップページのお知らせ掲示板の内容
 ├── tools/
 │   ├── update_version.py            ← バージョンを README へ同期するスクリプト
 │   └── wake_app.py                  ← アプリをブラウザで開いて起こす（GitHub Actions から実行）
@@ -138,6 +139,16 @@ Streamlit Community Cloud のアプリは、12時間アクセスがないと自�
 `Actions` タブ →「Keep Streamlit app and Supabase awake」→「Run workflow」で手動実行できます。
 「Open the app in a headless browser」のログに「アプリが起動していることを確認しました」と出れば成功です。スリープ中だった場合は「（スリープ中だったので起こしました）」が付きます。
 起動を確認できなかったときはワークフローが失敗（赤い×）になります。「Ping Supabase」のログに `Supabase HTTP 200` が出れば、Supabase への通信は成功しています。
+---
+## 📢 お知らせの更新方法
+トップページのタイトルの下に、スクロールして読める小さな枠でお知らせを表示しています。内容はリポジトリ直下の `notices.md` に書きます。
+
+- 新しいお知らせは**ファイルの一番上**に追記します。日付を太字の1行（`**2026-11-20**`）で書き、その下に箇条書きで本文を書きます
+- Markdown（太字・箇条書き・リンクなど）が使えます。HTML は表示されません
+- GitHub の画面でファイルを開き、鉛筆アイコンから編集して「Commit changes」すれば、数分でアプリに反映されます
+- ファイルが空のときは「現在お知らせはありません。」と表示されます
+- 古いお知らせは、枠の中をスクロールすれば読めます。多くなったら下の方から削除してください
+
 ---
 ## 🛠 メンバー追加・変更方法
 Streamlit Cloudの「Settings」→「Secrets」で`USERS`の配列を編集し、「Save」→「Reboot app」で反映されます。

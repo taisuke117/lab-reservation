@@ -1,5 +1,6 @@
 import streamlit as st
 from datetime import datetime
+from pathlib import Path
 from zoneinfo import ZoneInfo
 from utils import add_noindex, check_password, show_footer, load_data, reservations_to_csv
 
@@ -13,6 +14,14 @@ add_noindex()
 check_password()  # 未認証なら内部で st.stop()
 
 st.title("🔬 NDUP機器 予約システム")
+
+# お知らせは notices.md に書く（新しいものを上に）。枠は高さ固定でスクロールする。
+st.markdown("##### 📢 お知らせ")
+_notices_file = Path(__file__).parent / "notices.md"
+_notices = _notices_file.read_text(encoding="utf-8").strip() if _notices_file.exists() else ""
+with st.container(height=180, border=True):
+    st.markdown(_notices or "現在お知らせはありません。")
+
 st.markdown("---")
 st.subheader("カテゴリを選んでください")
 
