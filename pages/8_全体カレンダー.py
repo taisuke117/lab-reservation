@@ -1,5 +1,5 @@
 import streamlit as st
-from utils import load_data
+from utils import load_data, DAYTIME_LINES_CSS
 from streamlit_calendar import calendar
 import streamlit as st
 from utils import add_noindex
@@ -100,7 +100,7 @@ calendar_options = {
     "contentHeight": "auto",
 }
 
-custom_css = """
+custom_css = DAYTIME_LINES_CSS + """
 .fc-scroller {
     overflow: visible !important;
 }

@@ -90,11 +90,21 @@ def _combine_with_hour(d, hour):
         return datetime.combine(d + timedelta(days=1), datetime.min.time())
     return datetime.combine(d, datetime.min.time().replace(hour=hour))
 
+# 週・日表示で日中（9〜18時）の範囲が分かるよう、9時の上の線と17時の下の線を太くする。
+# 時間行の線はすべて border-top で引かれている（border-bottom は 0）ので、
+# 17時の下の線は 18時の行の border-top にあたる。
+DAYTIME_LINES_CSS = """
+.fc .fc-timegrid-slot[data-time="09:00:00"],
+.fc .fc-timegrid-slot[data-time="18:00:00"] {
+    border-top-width: 3px !important;
+}
+"""
+
 # FullCalendar は週・日表示で予約ブロックの右に列幅 2.5% しか余白を残さない。
 # 同じ時間帯に別の予約を入れるときはこの余白をクリックするので、広げておく。
 # 横並びで細くなった予約は、マウスを乗せている間だけ手前に出して列幅いっぱいに広げる
 # （横位置はインライン style で指定されているため !important が要る）。
-CALENDAR_CSS = """
+CALENDAR_CSS = DAYTIME_LINES_CSS + """
 .fc-direction-ltr .fc-timegrid-col-events {
     margin: 0 20% 0 2px !important;
 }
